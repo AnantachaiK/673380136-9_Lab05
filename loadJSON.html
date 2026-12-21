@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>loadJSON</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    table { border-collapse: collapse; margin-bottom: 20px; }
+    td, th { border: 1px solid #888; padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <h3>Vanilla JS (fetch)</h3>
+  <table id="t1">
+    <tr><th>ID</th><th>Name</th><th>Type</th><th>Lat</th><th>Lon</th></tr>
+  </table>
+
+  <h3>jQuery ($.getJSON)</h3>
+  <table id="t2">
+    <tr><th>ID</th><th>Name</th><th>Type</th><th>Lat</th><th>Lon</th></tr>
+  </table>
+
+  <script>
+    // Vanilla JS: res.json() แปลงข้อความ JSON ให้เป็น JavaScript array
+    fetch("kku_places.json")
+      .then(res => res.json())
+      .then(data => {
+        console.log("Vanilla:", data);
+        const t = document.getElementById("t1");
+        data.forEach(p => {
+          t.insertAdjacentHTML("beforeend",
+            `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.type}</td><td>${p.latitude}</td><td>${p.longitude}</td></tr>`);
+        });
+      });
+
+    // jQuery
+    $.getJSON("kku_places.json", function (data) {
+      console.log("jQuery:", data);
+      data.forEach(function (p) {
+        $("#t2").append(
+          `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.type}</td><td>${p.latitude}</td><td>${p.longitude}</td></tr>`);
+      });
+    });
+  </script>
+</body>
+</html>

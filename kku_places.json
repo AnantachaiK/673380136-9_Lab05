@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "College of Computing",
+        "type": "Education",
+        "latitude": 16.4725,
+        "longitude": 102.8220
+    },
+    {
+        "id": 2,
+        "name": "KKU Library",
+        "type": "Library",
+        "latitude": 16.4682,
+        "longitude": 102.8225
+    },
+    {
+        "id": 3,
+        "name": "Srinagarind Hospital",
+        "type": "Hospital",
+        "latitude": 16.4665,
+        "longitude": 102.8280
+    }
+]
